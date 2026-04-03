@@ -1,0 +1,38 @@
+
+
+1. Tạo ứng dụng web
+2. Thêm thư viện spring webmvc vào project
+	- Gõ từ khoá "spring web mvc maven" vào trình duyệt
+	- Truy cập vào maven repository
+	- Lấy đường dẫn của thư viện theo gradle
+	- Đưa vào vào file build.gradle của project
+	- Click biểu tượng con voi để tải thư viện về
+3. Cấu hình
+	3.1 Tạo package config
+	3.2 Tạo 2 lớp: WebInit, WebConfig
+		- WebInit cho kế thừa lớp: 
+			AbstractAnnotationConfigDispatcherServletInitializer
+		- Override các phương thức trong lớp này
+		- Sử code trong class
+	
+		- WebConfig:
+			+ @Configuration: Chỉ ra lớp cấu hình cho project
+			+ @EnableWebMvc: Cho phép phát triển project theo web mvc
+			+ @ComponentScan(basePackages = "demo.bai1.springwebmvc_hello")
+				-> Quét qua các package để tìm ra các lớp cấu hình
+			+ Cấu hình để tìm ra view nằm ở đâu trong project
+				@Bean
+				public ViewResolver viewResolver() {
+					InternalResourceViewResolver viewResolver = new InternalResourceViewResolver();
+					viewResolver.setPrefix("/views/");
+					viewResolver.setSuffix(".jsp");
+					return viewResolver;
+				}
+4. Tạo lớp Controller
+	- Tạo ra 1 package con đặt tên là controller
+	- Tạo ra 1 class và đánh dấu nó là @Controller
+
+5. Tạo trang view và chạy để test
+	- Xoá file index.jsp đi (mặc định nó chạy file này)
+	
+
